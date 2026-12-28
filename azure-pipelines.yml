@@ -41,3 +41,10 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/StudentManagement.zip'
     replaceExistingArchive: true
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Deployment Artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/StudentManagement.zip'
+    artifact: 'drop'
+    publishLocation: 'pipeline'
