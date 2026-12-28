@@ -4,6 +4,6 @@ public class StudentResultService
 {
     public bool IsPassed(int marks)
     {
-        return marks >= 50;
+        return marks >= 40;
     }
 }
