@@ -29,3 +29,6 @@ steps:
     searchFolder: '$(Agent.TempDirectory)/TestResults'
     failTaskOnFailedTests: true
     failTaskOnMissingResultsFile: true
+
+- script: dotnet publish src/StudentManagement/StudentManagement.csproj --configuration Release --no-build --no-restore --output "$(Build.ArtifactStagingDirectory)/app"
+  displayName: 'Publish Application'
