@@ -17,5 +17,15 @@ steps:
 - script: dotnet build tests/StudentManagement.Tests/StudentManagement.Tests.csproj --configuration Release --no-restore
   displayName: 'Build Application'
 
-- script: dotnet test tests/StudentManagement.Tests/StudentManagement.Tests.csproj --configuration Release --no-build --no-restore
+- script: dotnet test tests/StudentManagement.Tests/StudentManagement.Tests.csproj --configuration Release --no-build --no-restore --logger trx --results-directory "$(Agent.TempDirectory)/TestResults"
   displayName: 'Run Unit Tests'
+
+- task: PublishTestResults@2
+  displayName: 'Publish Unit Test Results'
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: 'VSTest'
+    testResultsFiles: '**/*.trx'
+    searchFolder: '$(Agent.TempDirectory)/TestResults'
+    failTaskOnFailedTests: true
+    failTaskOnMissingResultsFile: true
