@@ -9,15 +9,13 @@ pool:
 
 steps:
 - checkout: self
+  clean: true
 
-- script: echo Hello from our self-hosted agent
-  displayName: 'Verify Agent'
+- script: dotnet restore tests/StudentManagement.Tests/StudentManagement.Tests.csproj
+  displayName: 'Restore NuGet Packages'
 
-- script: hostname
-  displayName: 'Check Agent Machine'
+- script: dotnet build tests/StudentManagement.Tests/StudentManagement.Tests.csproj --configuration Release --no-restore
+  displayName: 'Build Application'
 
-- script: dotnet --version
-  displayName: 'Check .NET SDK'
-
-- script: git --version
-  displayName: 'Check Git Version'
+- script: dotnet test tests/StudentManagement.Tests/StudentManagement.Tests.csproj --configuration Release --no-build --no-restore
+  displayName: 'Run Unit Tests'
