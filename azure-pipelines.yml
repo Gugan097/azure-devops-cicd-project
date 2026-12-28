@@ -1,0 +1,23 @@
+
+trigger:
+- main
+
+pr: none
+
+pool:
+  name: StudentManagement-AgentPool
+
+steps:
+- checkout: self
+
+- script: echo Hello from our self-hosted agent
+  displayName: 'Verify Agent'
+
+- script: hostname
+  displayName: 'Check Agent Machine'
+
+- script: dotnet --version
+  displayName: 'Check .NET SDK'
+
+- script: git --version
+  displayName: 'Check Git Version'
