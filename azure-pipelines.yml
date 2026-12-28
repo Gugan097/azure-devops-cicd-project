@@ -32,3 +32,12 @@ steps:
 
 - script: dotnet publish src/StudentManagement/StudentManagement.csproj --configuration Release --no-build --no-restore --output "$(Build.ArtifactStagingDirectory)/app"
   displayName: 'Publish Application'
+
+- task: ArchiveFiles@2
+  displayName: 'Create Deployment ZIP'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/StudentManagement.zip'
+    replaceExistingArchive: true
